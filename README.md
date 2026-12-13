@@ -355,6 +355,9 @@ at that price. Bid again".
 
 ## Data
 
+The [December 2026 pre-auction snapshot](data/auction_2027/) includes the
+shortlist, retained players and team purses for the IPL 2027 season.
+
 Everything the game reads is in `shared/data/*.json`, generated from the CSVs in
 `data/auction_2026/` by `scripts/build_game_data.py`. To rebuild from scratch,
 run these from the repo root, in order:
