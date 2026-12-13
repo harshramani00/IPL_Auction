@@ -144,9 +144,9 @@ friends, and don't make money from it.
 ## How a game works
 
 1. **Lobby.** Players join (seats P1–P10, lowest free seat) and claim
-   franchises by tapping paddles. Each player can run up to
-   `floor(10 / players)` teams. When someone joins and the cap drops, players
-   over it lose their most recently claimed teams. The room lead (lowest seat)
+   franchises by tapping paddles. Players can divide the available teams
+   among themselves. Each seated player needs at least one team to start.
+   The room lead (lowest seat)
    picks the lot list (Quick 16, Capped 76, or Full 282) and whether teams
    start with their real retained squads and purses or empty squads and
    ₹120 Cr each.
@@ -387,7 +387,7 @@ licences and creators for photos reused from Wikimedia Commons.
 
 ## Tests
 
-- `shared/test`: the rules engine. Cap and claim trimming, increments, bid
+- `shared/test`: the rules engine. Team claims, increments, bid
   validation messages, limits including retained players, pause timing,
   SOLD/UNSOLD, AI valuations and privacy, and the generated data.
 - `server/test`: a Room with fake timers (including a full 16-lot game against

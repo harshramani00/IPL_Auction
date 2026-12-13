@@ -5,7 +5,7 @@ import { Crest, TEAMS, fmt, ownerLabel, seatColor, seatName, teamVars } from "..
 import { useRoomCtx } from "./context";
 
 export function AuctionTable() {
-  const { s, mySeat, myTeams, act, toast, bid } = useRoomCtx();
+  const { s, mySeat, act, toast, bid } = useRoomCtx();
   const lobby = s.phase === "lobby";
 
   const tap = (id: (typeof TEAMS)[number]["id"]) => {
@@ -14,7 +14,6 @@ export function AuctionTable() {
     if (lobby) {
       if (owner === mySeat) void act({ type: "release", teamId: id });
       else if (owner) toast(`${seatName(s, owner)} runs ${id}`);
-      else if (myTeams.length >= s.cap) toast(`You already run ${s.cap} team${s.cap > 1 ? "s" : ""}, the limit`);
       else void act({ type: "claim", teamId: id });
       return;
     }
@@ -44,7 +43,7 @@ export function AuctionTable() {
           const cls = ["seat",
             leading && "lead", leading && "bump",
             mySeat && owner === mySeat && "mine",
-            lobby && mySeat && !owner && myTeams.length < s.cap && "claimable",
+            lobby && mySeat && !owner && "claimable",
             out && "out"].filter(Boolean).join(" ");
           return (
             // Re-keying the leader on every bid replays the paddle-raise animation.

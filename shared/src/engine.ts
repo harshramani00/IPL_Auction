@@ -26,8 +26,6 @@ export function createRoom(id: string): RoomState {
     phase: "lobby",
     seats: Array<Seat | null>(MAX_SEATS).fill(null),
     owners: byTeam(() => null),
-    claimedAt: byTeam(() => null),
-    claimSeq: 0,
     settings: { ...DEFAULT_SETTINGS },
     teams: byTeam((id) => ({ id, purse: 0, squad: [] })),
     queue: [],
@@ -52,11 +50,6 @@ export function createRoom(id: string): RoomState {
 
 // ------------------------------------------------------------- seats & teams
 
-/** Teams each player may run: 1 player -> 10, 2 -> 5, 3 -> 3, 4–5 -> 2, 6–10 -> 1. */
-export function capFor(players: number): number {
-  return Math.max(1, Math.floor(TEAM_IDS.length / Math.max(players, 1)));
-}
-
 export const seatedCount = (s: RoomState) => s.seats.filter(Boolean).length;
 export const seatOf = (s: RoomState, userId: string) =>
   s.seats.find((seat) => seat?.userId === userId)?.seat ?? null;
@@ -65,26 +58,12 @@ export const leadSeat = (s: RoomState) => s.seats.find(Boolean)?.seat ?? null;
 export const teamsOf = (s: RoomState, seat: number) => TEAM_IDS.filter((t) => s.owners[t] === seat);
 export const currentLot = (s: RoomState): Lot | null => s.queue[s.lotIndex] ?? null;
 
-/** Over-cap players lose their most recently claimed teams. */
-export function trimClaims(s: RoomState): void {
-  const cap = capFor(seatedCount(s));
-  for (const seat of s.seats) {
-    if (!seat) continue;
-    const owned = teamsOf(s, seat.seat).sort((a, b) => (s.claimedAt[a] ?? 0) - (s.claimedAt[b] ?? 0));
-    for (const team of owned.slice(cap)) {
-      s.owners[team] = null;
-      s.claimedAt[team] = null;
-    }
-  }
-}
-
 export function join(s: RoomState, user: User): Check {
   if (seatOf(s, user.id) !== null) return OK;
   if (s.phase !== "lobby") return no("The auction has started. You can watch until the next game");
   const free = s.seats.findIndex((seat) => seat === null);
   if (free === -1) return no(`The room is full (${MAX_SEATS} players)`);
   s.seats[free] = { seat: free + 1, userId: user.id, name: user.name, connected: true };
-  trimClaims(s);
   return OK;
 }
 
@@ -94,7 +73,6 @@ export function leave(s: RoomState, userId: string): Check {
   if (s.phase !== "lobby") return no("You can only leave in the lobby");
   for (const team of teamsOf(s, seat)) {
     s.owners[team] = null;
-    s.claimedAt[team] = null;
   }
   s.seats[seat - 1] = null;
   return OK;
@@ -112,12 +90,7 @@ export function claim(s: RoomState, userId: string, teamId: TeamId): Check {
   const owner = s.owners[teamId];
   if (owner === seat) return no(`You already run ${teamId}`);
   if (owner !== null) return no(`${teamId} is already taken`);
-  const cap = capFor(seatedCount(s));
-  if (teamsOf(s, seat).length >= cap) {
-    return no(`You can run up to ${cap} team${cap === 1 ? "" : "s"}`);
-  }
   s.owners[teamId] = seat;
-  s.claimedAt[teamId] = ++s.claimSeq;
   return OK;
 }
 
@@ -127,7 +100,6 @@ export function release(s: RoomState, userId: string, teamId: TeamId): Check {
   if (s.phase !== "lobby") return no("Teams can only be released in the lobby");
   if (s.owners[teamId] !== seat) return no(`You don't run ${teamId}`);
   s.owners[teamId] = null;
-  s.claimedAt[teamId] = null;
   return OK;
 }
 
@@ -323,7 +295,7 @@ export function reset(s: RoomState, userId: string): Check {
   if (!lead.ok) return lead;
   const fresh = createRoom(s.id);
   Object.assign(s, fresh, {
-    seats: s.seats, owners: s.owners, claimedAt: s.claimedAt, claimSeq: s.claimSeq, settings: s.settings,
+    seats: s.seats, owners: s.owners, settings: s.settings,
     aiEnabled: s.aiEnabled, shuffleSets: s.shuffleSets,
   });
   return OK;

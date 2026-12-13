@@ -1,6 +1,6 @@
-import { capFor, currentLot, leadSeat, seatedCount } from "./engine.js";
+import { currentLot, leadSeat } from "./engine.js";
 import { nextAmount } from "./money.js";
-import type { RoomState, Snapshot } from "./types.js";
+import { TEAM_IDS, type RoomState, type Snapshot } from "./types.js";
 
 /** Everything clients may see. Deliberately leaves out the AI valuations. */
 export function snapshot(s: RoomState, now: number): Snapshot {
@@ -10,9 +10,8 @@ export function snapshot(s: RoomState, now: number): Snapshot {
     phase: s.phase,
     seats: s.seats,
     leadSeat: leadSeat(s),
-    cap: capFor(seatedCount(s)),
+    cap: TEAM_IDS.length,
     owners: s.owners,
-    claimedAt: s.claimedAt,
     settings: s.settings,
     teams: s.teams,
     aiTeams: s.aiTeams,

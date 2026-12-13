@@ -20,13 +20,12 @@ test.afterAll(async () => {
   for (const p of [p1, p2, p3, p4]) await p?.context.close();
 });
 
-test("7. later joins trim P1 back to their first two claims", async ({ browser }) => {
+test("7. four players can join without taking away existing team claims", async ({ browser }) => {
   p1 = await player(browser, base, roomId, "Alice");
   await p1.page.getByRole("button", { name: "Join the auction" }).click();
   await expect(p1.page.locator(".pchip.me")).toContainText("P1");
 
-  // Alone, P1 may run all 10; claim four, one at a time so the order is certain.
-  for (const city of ["Mumbai", "Chennai", "Bengaluru", "Kolkata"]) {
+  for (const city of ["Mumbai", "Chennai", "Delhi"]) {
     await p1.page.getByRole("button", { name: `Claim ${city}` }).click();
     await expect(ownerTag(p1.page, city)).toHaveText("P1 · Alice");
   }
@@ -39,13 +38,14 @@ test("7. later joins trim P1 back to their first two claims", async ({ browser }
     await expect(p.page.locator(".pchip.me")).toBeVisible();
   }
 
-  // Four players: cap 2. P1 keeps Mumbai and Chennai; the later claims are freed.
+  await expect(p1.page.locator(".room-h h3")).toContainText("4 / 10");
+  await p1.page.getByRole("button", { name: "Claim Punjab" }).click();
   for (const p of everyone()) {
     await expect(p.page.locator(".room-h h3")).toContainText("4 / 10");
     await expect(ownerTag(p.page, "Mumbai")).toContainText("P1 · Alice");
     await expect(ownerTag(p.page, "Chennai")).toContainText("P1 · Alice");
-    await expect(ownerTag(p.page, "Bengaluru")).toHaveText("Free");
-    await expect(ownerTag(p.page, "Kolkata")).toHaveText("Free");
+    await expect(ownerTag(p.page, "Delhi")).toContainText("P1 · Alice");
+    await expect(ownerTag(p.page, "Punjab")).toContainText("P1 · Alice");
   }
 });
 

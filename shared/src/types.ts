@@ -114,9 +114,6 @@ export interface RoomState {
   phase: Phase;
   seats: (Seat | null)[]; // index 0 = P1
   owners: Record<TeamId, number | null>; // seat number
-  /** Claim order (higher = more recent); used to trim claims when the cap drops. */
-  claimedAt: Record<TeamId, number | null>;
-  claimSeq: number;
   settings: Settings;
   teams: Record<TeamId, TeamState>;
   /** Lots for this game, in order. Extension point: an accelerated round can append to it. */
@@ -150,9 +147,9 @@ export interface Snapshot {
   phase: Phase;
   seats: (Seat | null)[];
   leadSeat: number | null;
+  /** Total teams, sent as the cap for clients built before claim limits were removed. */
   cap: number;
   owners: Record<TeamId, number | null>;
-  claimedAt: Record<TeamId, number | null>;
   settings: Settings;
   teams: Record<TeamId, TeamState>;
   aiTeams: TeamId[];

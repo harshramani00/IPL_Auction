@@ -16,16 +16,10 @@ export function PlayersPanel() {
     return () => clearTimeout(t);
   }, [armed]);
 
-  const capHint = seated.length
-    ? `Each player can run up to ${s.cap} team${s.cap > 1 ? "s" : ""}` +
-      (lobby && seated.length < MAX_SEATS ? " · the limit drops as more people join" : "")
-    : "1 player runs up to 10 teams · 2 → 5 each · 3 → 3 · 4–5 → 2 · 6–10 → 1";
-
   return (
     <section className="room" aria-label="Players">
       <div className="room-h">
         <h3>Players <span>{seated.length} / {MAX_SEATS}</span></h3>
-        <span className="hint">{capHint}</span>
         <div className="room-ctrls">
           {!me ? <NameForm /> : mySeat ? (
             lobby && <button className="ghost" disabled={!!pending} onClick={() => act({ type: "leave" })}>Leave</button>
@@ -47,17 +41,20 @@ export function PlayersPanel() {
         </div>
       </div>
       <div className="roster">
-        {seated.map((p) => (
-          <span key={p.seat} className={`pchip${p.userId === me?.id ? " me" : ""}`} style={{ "--pc": seatColor(p.seat) } as React.CSSProperties}>
-            <span className="pbadge">P{p.seat}</span>
-            <b>{p.name}{p.userId === me?.id ? " (you)" : ""}</b>
-            <small>
-              {teamsOf(s, p.seat).length}/{s.cap}
-              {p.seat === s.leadSeat ? " · lead" : ""}
-              {p.connected ? "" : " · away"}
-            </small>
-          </span>
-        ))}
+        {seated.map((p) => {
+          const count = teamsOf(s, p.seat).length;
+          return (
+            <span key={p.seat} className={`pchip${p.userId === me?.id ? " me" : ""}`} style={{ "--pc": seatColor(p.seat) } as React.CSSProperties}>
+              <span className="pbadge">P{p.seat}</span>
+              <b>{p.name}{p.userId === me?.id ? " (you)" : ""}</b>
+              <small>
+                {count} {count === 1 ? "team" : "teams"}
+                {p.seat === s.leadSeat ? " · lead" : ""}
+                {p.connected ? "" : " · away"}
+              </small>
+            </span>
+          );
+        })}
         {!seated.length && <span className="pchip open">Nobody has joined yet</span>}
         {seated.length > 0 && lobby && seated.length < MAX_SEATS &&
           <span className="pchip open">{MAX_SEATS - seated.length} seats open</span>}

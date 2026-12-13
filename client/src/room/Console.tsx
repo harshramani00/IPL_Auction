@@ -60,7 +60,7 @@ export function Console({ dock = false }: { dock?: boolean }) {
       <div className="con-h">
         <span className="pbadge">P{mySeat}</span>
         <b>Your console</b>
-        <span className="con-lbl" style={{ marginLeft: 6 }}>{myTeams.length} / {s.cap} teams</span>
+        <span className="con-lbl" style={{ marginLeft: 6 }}>{myTeams.length} {myTeams.length === 1 ? "team" : "teams"}</span>
         {!lobby && <kbd title="Keyboard shortcuts: B to bid, S to skip, P to pause">B · S · P</kbd>}
       </div>
       <div className="con-lbl">{lobby ? "Your teams · tap a paddle again to give it back" : "Bidding as"}</div>
@@ -77,7 +77,7 @@ export function Console({ dock = false }: { dock?: boolean }) {
       ) : (
         <div className="empty-own">
           {lobby
-            ? `Tap free paddles on the auction table below to claim up to ${s.cap} team${s.cap > 1 ? "s" : ""}.`
+            ? "Tap free paddles on the auction table below to claim teams."
             : "You didn't claim any teams for this game, so you're watching this one."}
         </div>
       )}

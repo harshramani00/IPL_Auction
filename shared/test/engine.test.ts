@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   BID_MS, OPEN_MS, RESULT_MS,
-  advance, aiTurn, bid, capFor, claim, createRoom, incrementFor, join, leave, nextAmount, nextWake,
+  advance, aiTurn, bid, claim, createRoom, incrementFor, join, leave, nextAmount, nextWake,
   pause, release, reset, shuffledWithinSets, skip, start, startProblems, teamsOf, updateSettings,
   type RoomState,
 } from "../src/index.js";
@@ -22,38 +22,31 @@ function liveRoom(data = testData(), setup: (s: RoomState) => void = (s) => {
   return s;
 }
 
-describe("team cap", () => {
-  it("1. capFor gives 10, 5, 3, 2, 2, 1, 1, 1, 1, 1 for 1..10 players", () => {
-    expect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(capFor)).toEqual([10, 5, 3, 2, 2, 1, 1, 1, 1, 1]);
-  });
-
-  it("6. a join that lowers the cap trims the most recently claimed teams", () => {
+describe("team claims", () => {
+  it("keeps existing claims when more players join", () => {
     const s = createRoom("r1");
     join(s, u1);
     for (const t of ["MI", "CSK", "RCB", "KKR"] as const) expect(claim(s, u1.id, t).ok).toBe(true);
-    join(s, u2); // cap 5: nothing lost
-    expect(teamsOf(s, 1)).toEqual(["MI", "CSK", "RCB", "KKR"]);
-    join(s, u3); // cap 3: KKR (claimed last) goes
-    expect(teamsOf(s, 1)).toEqual(["MI", "CSK", "RCB"]);
-    join(s, u4); // cap 2: RCB goes
-    expect(teamsOf(s, 1)).toEqual(["MI", "CSK"]);
-    expect(s.owners.RCB).toBeNull();
-    expect(s.owners.KKR).toBeNull();
-  });
-
-  it("trims by claim order, not team order", () => {
-    const s = createRoom("r1");
-    join(s, u1);
-    claim(s, u1.id, "LSG"); claim(s, u1.id, "MI"); claim(s, u1.id, "GT");
     join(s, u2); join(s, u3); join(s, u4);
-    expect(teamsOf(s, 1).sort()).toEqual(["LSG", "MI"]);
+    expect(teamsOf(s, 1)).toEqual(["MI", "CSK", "RCB", "KKR"]);
   });
 
-  it("rejects claims over the cap and on taken teams", () => {
+  it("lets four players divide all ten franchises across their seats", () => {
     const s = createRoom("r1");
-    join(s, u1); join(s, u2); join(s, u3); join(s, u4); join(s, users[4]!); join(s, users[5]!);
+    for (const u of [u1, u2, u3, u4]) join(s, u);
+    for (const t of ["MI", "CSK", "RCB", "KKR"] as const) expect(claim(s, u1.id, t).ok).toBe(true);
+    for (const t of ["GT", "LSG"] as const) expect(claim(s, u2.id, t).ok).toBe(true);
+    for (const t of ["DC", "RR"] as const) expect(claim(s, u3.id, t).ok).toBe(true);
+    for (const t of ["SRH", "PBKS"] as const) expect(claim(s, u4.id, t).ok).toBe(true);
+    expect(start(s, u1.id, gameData, T0, rng)).toEqual({ ok: true });
+    expect(s.aiTeams).toEqual([]);
+  });
+
+  it("rejects claims on teams with an owner", () => {
+    const s = createRoom("r1");
+    join(s, u1); join(s, u2);
     expect(claim(s, u1.id, "MI").ok).toBe(true);
-    expect(claim(s, u1.id, "CSK")).toEqual({ ok: false, reason: "You can run up to 1 team" });
+    expect(claim(s, u1.id, "MI")).toEqual({ ok: false, reason: "You already run MI" });
     expect(claim(s, u2.id, "MI")).toEqual({ ok: false, reason: "MI is already taken" });
   });
 });
