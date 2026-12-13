@@ -42,6 +42,8 @@ const lotsFile = lotsJson as unknown as {
 };
 const teamsFile = teamsJson as unknown as { freshPurse: number; teams: TeamInfo[] };
 
+export const auctionSeason = lotsFile.season;
+
 export const gameData: GameData = {
   lots: lotsFile.lots,
   presets: lotsFile.presets,

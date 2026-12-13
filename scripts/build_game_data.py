@@ -109,6 +109,7 @@ def stats_entry(s, season):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--season", type=int, default=2026, help="auction season (default: 2026)")
+    parser.add_argument("--stats-as-of", help="cutoff used to generate player_stats.csv (YYYY-MM-DD)")
     args = parser.parse_args()
     data_dir = Path(f"data/auction_{args.season}")
 
@@ -117,6 +118,7 @@ def main():
     team_rows = {r["team_code"]: r for r in read_csv(data_dir / "teams.csv")}
     stats_rows = {r["name"]: r for r in read_csv(data_dir / "player_stats.csv")}
     images = read_csv(data_dir / "player_images.csv")
+    photos = {r["name"]: r["image"] for r in images}
 
     last_cols = [c for c in next(iter(stats_rows.values())) if c.endswith("_team") and c.startswith("ipl")]
     last_season = last_cols[0][3:-5]  # "ipl2025_team" -> "2025"
@@ -140,7 +142,7 @@ def main():
             "setCode": r["set_code"],
             "base": base,
             "tier": "A" if capped and base >= 200 and ipl_matches(r["name"]) >= 25 else "B",
-            "photo": site_path(r.get("image")),
+            "photo": site_path(r.get("image") or photos.get(r["name"])),
         })
     capped_lots = [l for l in lots if l["capped"]]
     quick_ids = {l["id"] for l in sorted(capped_lots, key=lambda l: (-l["base"], -ipl_matches(l["name"])))[:QUICK_SIZE]}
@@ -160,7 +162,7 @@ def main():
         squad = sorted(
             ({"name": r["name"], "price": lakhs(r["salary_cr"]), "role": r.get("role") or None,
               "cat": CATEGORY.get(r.get("role", "")), "overseas": r["nationality"] != "India",
-              "photo": site_path(r.get("image"))}
+              "photo": site_path(r.get("image") or photos.get(r["name"]))}
              for r in retained if r["team_code"] == code),
             key=lambda p: -(p["price"] or 0))
         teams.append({
@@ -175,7 +177,7 @@ def main():
     names = [l["name"] for l in lots] + [r["name"] for r in retained]
     players = [stats_entry(stats_rows[n], last_season) for n in dict.fromkeys(names)
                if n in stats_rows and stats_rows[n]["t20_matches"]]
-    as_of = {2026: "2025-12-16"}.get(args.season)
+    as_of = args.stats_as_of or {2026: "2025-12-16", 2027: "2026-11-04"}.get(args.season)
     stats = {"season": f"IPL {last_season}", "statsAsOf": as_of,
              "source": "Cricsheet (cricsheet.org)", "players": players}
     for p in players:

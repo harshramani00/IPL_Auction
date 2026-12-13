@@ -40,7 +40,7 @@ describe("Room", () => {
     expect(r.last().phase).toBe("live");
     vi.advanceTimersByTime(1);
     expect(r.last()).toMatchObject({ phase: "sold", outcome: { status: "sold", teamId: "KKR", amount: lot.base } });
-    expect(r.last().teams.KKR.purse).toBe(6430 - lot.base);
+    expect(r.last().teams.KKR.purse).toBe(4165 - lot.base);
     vi.advanceTimersByTime(RESULT_MS);
     expect(r.last()).toMatchObject({ phase: "live", lotIndex: 1, lead: null });
   });
@@ -64,8 +64,7 @@ describe("Room", () => {
     room.handle(p1, { type: "claim", teamId: "KKR" });
     expect(snaps[snaps.length - 1]!.shuffleSets).toBe(true);
     room.handle(p1, { type: "start" });
-    // The quick preset opens with Devon Conway in the official order.
-    expect(snaps[snaps.length - 1]!.lot!.name).not.toBe("Devon Conway");
+    expect(snaps[snaps.length - 1]!.lot!.id).not.toBe(gameData.presets.quick.lots[0]);
     room.dispose();
   });
 

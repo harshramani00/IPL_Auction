@@ -112,7 +112,7 @@ test("10. when the clock runs out: SOLD, bails off, next lot ~3 s later", async 
     await expect(p.page.locator(".stumps")).not.toHaveClass(/\bdown\b/);
   }
   // KKR paid for its player.
-  await expect(p3.page.locator(".console .con-stats")).toContainText("₹ 62.30 Cr");
+  await expect(p3.page.locator(".console .con-stats")).toContainText("₹ 39.65 Cr");
 });
 
 test("11. a spectator sees everything, has no console, and every request fails", async ({ browser }) => {

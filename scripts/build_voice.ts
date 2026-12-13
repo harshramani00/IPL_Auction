@@ -16,7 +16,7 @@ import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { gameData, teamInfo } from "@auction/shared/data";
+import { auctionSeason, gameData, teamInfo } from "@auction/shared/data";
 import { catalogue, type ClipText } from "../client/src/voice/clips";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -147,7 +147,7 @@ async function main() {
   const names = all.filter((c) => GROUPS.names!(c.key));
   const namesMissing = names.filter((c) => !has(c.key));
   const complete = all.every((c) => GROUPS.names!(c.key) || has(c.key)) && namesMissing.length <= names.length * 0.05;
-  writeFileSync(join(outDir, "manifest.json"), `${JSON.stringify({ ext, complete, clips })}\n`);
+  writeFileSync(join(outDir, "manifest.json"), `${JSON.stringify({ season: auctionSeason, ext, complete, clips })}\n`);
   console.log(`static/voice/ now has ${clips.length} of ${all.length} clips.`);
   if (!complete) console.log("The game keeps using the browser's voice until the set is usable. Run this again to record the rest.");
   else if (namesMissing.length) console.log(`Still to record: ${namesMissing.map((c) => c.text).join(" ")} (the browser's voice covers them).`);

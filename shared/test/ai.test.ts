@@ -118,30 +118,24 @@ describe("AI valuations anchored on the real auction", () => {
     expect(s.lead).toBeNull();
     expect(s.skipped).toEqual(["GT"]);
   });
+});
 
-  it("plays the real Quick auction about as the real one went", () => {
-    const ratios: number[] = [];
-    let sold = 0;
-    let total = 0;
-    for (let seed = 1; seed <= 20; seed++) {
-      const end = simulate(serverGameData, "quick", seed);
-      for (const r of end.results) {
-        total++;
-        if (r.status !== "sold") continue;
-        sold++;
-        const real = serverGameData.market![r.lotId];
-        if (real) ratios.push(r.amount! / real);
-        else expect(r.amount!).toBeLessThanOrEqual(200 * 1.4); // went unsold for real: near base at most
-      }
-      for (const t of end.aiTeams) {
-        expect(end.teams[t].purse).toBeGreaterThanOrEqual(MIN_PRICE * (SQUAD_MAX - end.teams[t].squad.length));
-      }
+it("plays the pre-auction Quick preset using tier valuations", () => {
+  const data = { ...serverGameData, market: {} };
+  const lots = new Map(data.lots.map((entry) => [entry.id, entry]));
+  for (let seed = 1; seed <= 20; seed++) {
+    const end = simulate(data, "quick", seed);
+    expect(end.results).toHaveLength(data.presets.quick.lots.length);
+    const sales = end.results.filter((result) => result.status === "sold");
+    expect(sales.length).toBeGreaterThan(0);
+    for (const sale of sales) {
+      const entry = lots.get(sale.lotId)!;
+      const maxMultiplier = entry.tier === "A" ? 9 : 4;
+      expect(sale.amount).toBeGreaterThanOrEqual(entry.base);
+      expect(sale.amount).toBeLessThanOrEqual(Math.round(entry.base * maxMultiplier * 1.15));
     }
-    ratios.sort((a, b) => a - b);
-    const median = ratios[Math.floor(ratios.length / 2)]!;
-    expect(sold / total).toBeGreaterThan(0.55); // 11 of 16 sold for real
-    expect(sold / total).toBeLessThan(0.9);
-    expect(median).toBeGreaterThan(0.85);
-    expect(median).toBeLessThan(1.15);
-  });
+    for (const t of end.aiTeams) {
+      expect(end.teams[t].purse).toBeGreaterThanOrEqual(MIN_PRICE * (SQUAD_MAX - end.teams[t].squad.length));
+    }
+  }
 });

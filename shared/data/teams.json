@@ -9,7 +9,7 @@
    "ring": "#1450a3",
    "ink": "#1b1400",
    "logo": "/logos/CSK.svg",
-   "purse": 4340,
+   "purse": 2805,
    "retained": [
     {
      "name": "Ruturaj Gaikwad",
@@ -28,6 +28,14 @@
      "photo": "/players/sanju-samson.jpg"
     },
     {
+     "name": "Kartik Sharma",
+     "price": 1420,
+     "role": "Wicket-keeper",
+     "cat": "WK",
+     "overseas": false,
+     "photo": null
+    },
+    {
      "name": "Shivam Dube",
      "price": 1200,
      "role": "All-rounder",
@@ -44,20 +52,20 @@
      "photo": null
     },
     {
-     "name": "Khaleel Ahmed",
-     "price": 480,
-     "role": "Fast bowler",
-     "cat": "BOWL",
-     "overseas": false,
-     "photo": "/players/khaleel-ahmed.jpg"
+     "name": "Liam Livingstone",
+     "price": 600,
+     "role": "All-rounder",
+     "cat": "AR",
+     "overseas": true,
+     "photo": null
     },
     {
-     "name": "MS Dhoni",
-     "price": 400,
-     "role": "Wicket-keeper",
-     "cat": "WK",
+     "name": "Rahul Chahar",
+     "price": 520,
+     "role": "Spin bowler",
+     "cat": "BOWL",
      "overseas": false,
-     "photo": "/players/ms-dhoni.jpg"
+     "photo": null
     },
     {
      "name": "Anshul Kamboj",
@@ -66,6 +74,14 @@
      "cat": "AR",
      "overseas": false,
      "photo": null
+    },
+    {
+     "name": "Jack Edwards",
+     "price": 300,
+     "role": "All-rounder",
+     "cat": "AR",
+     "overseas": true,
+     "photo": "/players/jack-edwards.jpg"
     },
     {
      "name": "Dewald Brevis",
@@ -84,9 +100,9 @@
      "photo": null
     },
     {
-     "name": "Nathan Ellis",
+     "name": "Akeal Hosein",
      "price": 200,
-     "role": "Fast bowler",
+     "role": "Spin bowler",
      "cat": "BOWL",
      "overseas": true,
      "photo": null
@@ -98,6 +114,22 @@
      "cat": "AR",
      "overseas": true,
      "photo": "/players/jamie-overton.jpg"
+    },
+    {
+     "name": "Sarfaraz Khan",
+     "price": 75,
+     "role": "Batter",
+     "cat": "BAT",
+     "overseas": false,
+     "photo": null
+    },
+    {
+     "name": "Ayush Mhatre",
+     "price": 30,
+     "role": "Batter",
+     "cat": "BAT",
+     "overseas": false,
+     "photo": null
     },
     {
      "name": "Mukesh Choudhary",
@@ -124,14 +156,6 @@
      "photo": "/players/shreyas-gopal.png"
     },
     {
-     "name": "Ayush Mhatre",
-     "price": 30,
-     "role": "Batter",
-     "cat": "BAT",
-     "overseas": false,
-     "photo": null
-    },
-    {
      "name": "Urvil Patel",
      "price": 30,
      "role": "Wicket-keeper",
@@ -149,7 +173,7 @@
    "ring": "#e4252c",
    "ink": "#ffffff",
    "logo": "/logos/DC.svg",
-   "purse": 2180,
+   "purse": 3950,
    "retained": [
     {
      "name": "Axar Patel",
@@ -160,6 +184,14 @@
      "photo": "/players/axar-patel.jpg"
     },
     {
+     "name": "Rishabh Pant",
+     "price": 1500,
+     "role": "Wicket-keeper",
+     "cat": "WK",
+     "overseas": false,
+     "photo": "/players/rishabh-pant.jpg"
+    },
+    {
      "name": "KL Rahul",
      "price": 1400,
      "role": "Wicket-keeper",
@@ -168,35 +200,19 @@
      "photo": "/players/kl-rahul.jpg"
     },
     {
-     "name": "Kuldeep Yadav",
-     "price": 1325,
-     "role": "Spin bowler",
-     "cat": "BOWL",
-     "overseas": false,
-     "photo": "/players/kuldeep-yadav.jpg"
-    },
-    {
-     "name": "Mitchell Starc",
-     "price": 1175,
-     "role": "Fast bowler",
-     "cat": "BOWL",
-     "overseas": true,
-     "photo": "/players/mitchell-starc.jpg"
-    },
-    {
-     "name": "T. Natarajan",
-     "price": 1075,
-     "role": "Fast bowler",
-     "cat": "BOWL",
-     "overseas": false,
-     "photo": "/players/t-natarajan.jpg"
-    },
-    {
      "name": "Tristan Stubbs",
      "price": 1000,
      "role": "Batter",
      "cat": "BAT",
      "overseas": true,
+     "photo": null
+    },
+    {
+     "name": "Auqib Dar",
+     "price": 840,
+     "role": "All-rounder",
+     "cat": "AR",
+     "overseas": false,
      "photo": null
     },
     {
@@ -208,28 +224,36 @@
      "photo": "/players/mukesh-kumar.jpg"
     },
     {
-     "name": "Nitish Rana",
-     "price": 420,
-     "role": "All-rounder",
-     "cat": "AR",
-     "overseas": false,
-     "photo": null
-    },
-    {
-     "name": "Abhishek Porel",
-     "price": 400,
-     "role": "Wicket-keeper",
-     "cat": "WK",
-     "overseas": false,
-     "photo": null
-    },
-    {
      "name": "Ashutosh Sharma",
      "price": 380,
      "role": "Batter",
      "cat": "BAT",
      "overseas": false,
      "photo": null
+    },
+    {
+     "name": "David Miller",
+     "price": 200,
+     "role": "Batter",
+     "cat": "BAT",
+     "overseas": true,
+     "photo": "/players/david-miller.png"
+    },
+    {
+     "name": "Kyle Jamieson",
+     "price": 200,
+     "role": "Fast bowler",
+     "cat": "BOWL",
+     "overseas": true,
+     "photo": "/players/kyle-jamieson.jpg"
+    },
+    {
+     "name": "Lungisani Ngidi",
+     "price": 200,
+     "role": "Fast bowler",
+     "cat": "BOWL",
+     "overseas": true,
+     "photo": "/players/lungisani-ngidi.jpg"
     },
     {
      "name": "Sameer Rizvi",
@@ -240,20 +264,20 @@
      "photo": "/players/sameer-rizvi.jpg"
     },
     {
-     "name": "Dushmantha Chameera",
+     "name": "Prithvi Shaw",
      "price": 75,
-     "role": "All-rounder",
-     "cat": "AR",
-     "overseas": true,
-     "photo": null
-    },
-    {
-     "name": "Karun Nair",
-     "price": 50,
      "role": "Batter",
      "cat": "BAT",
      "overseas": false,
-     "photo": "/players/karun-nair.jpg"
+     "photo": "/players/prithvi-shaw.png"
+    },
+    {
+     "name": "Vipraj Nigam",
+     "price": 50,
+     "role": "Spin bowler",
+     "cat": "BOWL",
+     "overseas": false,
+     "photo": null
     },
     {
      "name": "Madhav Tiwari",
@@ -264,10 +288,10 @@
      "photo": null
     },
     {
-     "name": "Ajay Mandal",
-     "price": 30,
-     "role": "All-rounder",
-     "cat": "AR",
+     "name": "Zeeshan Ansari",
+     "price": 40,
+     "role": "Bowler",
+     "cat": "BOWL",
      "overseas": false,
      "photo": null
     },
@@ -276,14 +300,6 @@
      "price": 30,
      "role": "All-rounder",
      "cat": "AR",
-     "overseas": false,
-     "photo": null
-    },
-    {
-     "name": "Vipraj Nigam",
-     "price": 30,
-     "role": "Spin bowler",
-     "cat": "BOWL",
      "overseas": false,
      "photo": null
     }
@@ -297,7 +313,7 @@
    "ring": "#c8a95b",
    "ink": "#ffffff",
    "logo": "/logos/GT.svg",
-   "purse": 1290,
+   "purse": 905,
    "retained": [
     {
      "name": "Rashid Khan",
@@ -324,7 +340,7 @@
      "photo": "/players/jos-buttler.jpg"
     },
     {
-     "name": "Mohammed Siraj",
+     "name": "Mohammad Siraj",
      "price": 1225,
      "role": "Fast bowler",
      "cat": "BOWL",
@@ -356,7 +372,15 @@
      "photo": null
     },
     {
-     "name": "Rahul Tewatia",
+     "name": "Jason Holder",
+     "price": 700,
+     "role": "All-rounder",
+     "cat": "AR",
+     "overseas": true,
+     "photo": "/players/jason-holder.jpg"
+    },
+    {
+     "name": "Harshal Patel",
      "price": 400,
      "role": "All-rounder",
      "cat": "AR",
@@ -364,12 +388,12 @@
      "photo": null
     },
     {
-     "name": "Shahrukh Khan",
+     "name": "Rahul Tewatia",
      "price": 400,
-     "role": "Batter",
-     "cat": "BAT",
+     "role": "All-rounder",
+     "cat": "AR",
      "overseas": false,
-     "photo": "/players/shahrukh-khan.jpg"
+     "photo": null
     },
     {
      "name": "Washington Sundar",
@@ -380,14 +404,6 @@
      "photo": "/players/washington-sundar.jpg"
     },
     {
-     "name": "Sai Kishore",
-     "price": 200,
-     "role": "All-rounder",
-     "cat": "AR",
-     "overseas": false,
-     "photo": "/players/sai-kishore.jpg"
-    },
-    {
      "name": "Glenn Phillips",
      "price": 200,
      "role": "All-rounder",
@@ -396,7 +412,23 @@
      "photo": null
     },
     {
-     "name": "Arshad Khan",
+     "name": "R. Sai Kishore",
+     "price": 200,
+     "role": "All-rounder",
+     "cat": "AR",
+     "overseas": false,
+     "photo": "/players/sai-kishore.jpg"
+    },
+    {
+     "name": "Tom Banton",
+     "price": 200,
+     "role": "Wicket-keeper",
+     "cat": "WK",
+     "overseas": true,
+     "photo": null
+    },
+    {
+     "name": "Mohd. Arshad Khan",
      "price": 130,
      "role": "All-rounder",
      "cat": "AR",
@@ -404,20 +436,20 @@
      "photo": null
     },
     {
-     "name": "Gurnoor Brar",
-     "price": 130,
-     "role": "Fast bowler",
-     "cat": "BOWL",
+     "name": "Suryansh Shedge",
+     "price": 100,
+     "role": "All-rounder",
+     "cat": "AR",
      "overseas": false,
-     "photo": null
+     "photo": "/players/suryansh-shedge.jpg"
     },
     {
-     "name": "Ishant Sharma",
-     "price": 75,
+     "name": "Ashok Sharma",
+     "price": 90,
      "role": "Fast bowler",
      "cat": "BOWL",
      "overseas": false,
-     "photo": "/players/ishant-sharma.jpg"
+     "photo": "/players/ashok-sharma.jpg"
     },
     {
      "name": "Jayant Yadav",
@@ -469,8 +501,16 @@
    "ring": "#d4af37",
    "ink": "#ffffff",
    "logo": "/logos/KKR.svg",
-   "purse": 6430,
+   "purse": 4165,
    "retained": [
+    {
+     "name": "Cameron Green",
+     "price": 2520,
+     "role": "Batter",
+     "cat": "BAT",
+     "overseas": true,
+     "photo": "/players/cameron-green.jpg"
+    },
     {
      "name": "Rinku Singh",
      "price": 1300,
@@ -488,10 +528,10 @@
      "photo": "/players/sunil-narine.jpg"
     },
     {
-     "name": "Varun Chakravarthy",
+     "name": "Varun Chakaravarthy",
      "price": 1200,
-     "role": "Spin bowler",
-     "cat": "BOWL",
+     "role": null,
+     "cat": null,
      "overseas": false,
      "photo": null
     },
@@ -520,6 +560,14 @@
      "photo": null
     },
     {
+     "name": "Finn Allen",
+     "price": 200,
+     "role": "Wicket-keeper",
+     "cat": "WK",
+     "overseas": true,
+     "photo": null
+    },
+    {
      "name": "Vaibhav Arora",
      "price": 180,
      "role": "Fast bowler",
@@ -528,18 +576,18 @@
      "photo": null
     },
     {
-     "name": "Ajinkya Rahane",
-     "price": 150,
-     "role": "Batter",
-     "cat": "BAT",
-     "overseas": false,
-     "photo": "/players/ajinkya-rahane.jpg"
-    },
-    {
      "name": "Rovman Powell",
      "price": 150,
      "role": "Batter",
      "cat": "BAT",
+     "overseas": true,
+     "photo": null
+    },
+    {
+     "name": "Tim Seifert",
+     "price": 150,
+     "role": "Wicket-keeper",
+     "cat": "WK",
      "overseas": true,
      "photo": null
     },
@@ -552,18 +600,42 @@
      "photo": "/players/manish-pandey.jpg"
     },
     {
-     "name": "Umran Malik",
-     "price": 75,
-     "role": "Fast bowler",
-     "cat": "BOWL",
-     "overseas": false,
-     "photo": "/players/umran-malik.jpg"
-    },
-    {
      "name": "Anukul Roy",
      "price": 40,
      "role": "All-rounder",
      "cat": "AR",
+     "overseas": false,
+     "photo": null
+    },
+    {
+     "name": "Kartik Tyagi",
+     "price": 30,
+     "role": "Fast bowler",
+     "cat": "BOWL",
+     "overseas": false,
+     "photo": null
+    },
+    {
+     "name": "Prashant Solanki",
+     "price": 30,
+     "role": "Spin bowler",
+     "cat": "BOWL",
+     "overseas": false,
+     "photo": null
+    },
+    {
+     "name": "Sarthak Ranjan",
+     "price": 30,
+     "role": "All-rounder",
+     "cat": "AR",
+     "overseas": false,
+     "photo": null
+    },
+    {
+     "name": "Saurabh Dubey",
+     "price": 30,
+     "role": null,
+     "cat": null,
      "overseas": false,
      "photo": null
     }
@@ -577,16 +649,8 @@
    "ring": "#f47b20",
    "ink": "#ffffff",
    "logo": "/logos/LSG.svg",
-   "purse": 2295,
+   "purse": 4745,
    "retained": [
-    {
-     "name": "Rishabh Pant",
-     "price": 2700,
-     "role": "Wicket-keeper",
-     "cat": "WK",
-     "overseas": false,
-     "photo": "/players/rishabh-pant.jpg"
-    },
     {
      "name": "Nicholas Pooran",
      "price": 2100,
@@ -594,6 +658,14 @@
      "cat": "WK",
      "overseas": true,
      "photo": null
+    },
+    {
+     "name": "Kuldeep Yadav",
+     "price": 1325,
+     "role": "Spin bowler",
+     "cat": "BOWL",
+     "overseas": false,
+     "photo": "/players/kuldeep-yadav.jpg"
     },
     {
      "name": "Mayank Yadav",
@@ -604,20 +676,12 @@
      "photo": null
     },
     {
-     "name": "Mohammed Shami",
-     "price": 1000,
-     "role": "Fast bowler",
-     "cat": "BOWL",
-     "overseas": false,
-     "photo": "/players/mohammed-shami.jpg"
-    },
-    {
-     "name": "Avesh Khan",
-     "price": 975,
-     "role": "Fast bowler",
-     "cat": "BOWL",
-     "overseas": false,
-     "photo": null
+     "name": "Josh Inglis",
+     "price": 860,
+     "role": "Wicket-keeper",
+     "cat": "WK",
+     "overseas": true,
+     "photo": "/players/josh-inglis.png"
     },
     {
      "name": "Abdul Samad",
@@ -652,10 +716,34 @@
      "photo": "/players/mitchell-marsh.jpg"
     },
     {
+     "name": "Mukul Choudhary",
+     "price": 260,
+     "role": "Wicket-keeper",
+     "cat": "WK",
+     "overseas": false,
+     "photo": null
+    },
+    {
+     "name": "Sam Curran",
+     "price": 240,
+     "role": "All-rounder",
+     "cat": "AR",
+     "overseas": true,
+     "photo": "/players/sam-curran.jpg"
+    },
+    {
      "name": "Shahbaz Ahmed",
      "price": 240,
      "role": "All-rounder",
      "cat": "AR",
+     "overseas": false,
+     "photo": null
+    },
+    {
+     "name": "Akshat Raghuwanshi",
+     "price": 220,
+     "role": "Batter",
+     "cat": "BAT",
      "overseas": false,
      "photo": null
     },
@@ -666,22 +754,6 @@
      "cat": "BAT",
      "overseas": true,
      "photo": "/players/aiden-markram.png"
-    },
-    {
-     "name": "Manimaran Siddharth",
-     "price": 75,
-     "role": "Spin bowler",
-     "cat": "BOWL",
-     "overseas": false,
-     "photo": null
-    },
-    {
-     "name": "Matthew Breetzke",
-     "price": 75,
-     "role": "Batter",
-     "cat": "BAT",
-     "overseas": true,
-     "photo": null
     },
     {
      "name": "Akash Singh",
@@ -704,14 +776,6 @@
      "price": 30,
      "role": "All-rounder",
      "cat": "AR",
-     "overseas": false,
-     "photo": null
-    },
-    {
-     "name": "Himmat Singh",
-     "price": 30,
-     "role": "Batter",
-     "cat": "BAT",
      "overseas": false,
      "photo": null
     },
@@ -741,8 +805,16 @@
    "ring": "#d9b648",
    "ink": "#ffffff",
    "logo": "/logos/MI.svg",
-   "purse": 275,
+   "purse": 3025,
    "retained": [
+    {
+     "name": "Arshdeep Singh",
+     "price": 1800,
+     "role": "Fast bowler",
+     "cat": "BOWL",
+     "overseas": false,
+     "photo": "/players/arshdeep-singh.jpg"
+    },
     {
      "name": "Jasprit Bumrah",
      "price": 1800,
@@ -750,14 +822,6 @@
      "cat": "BOWL",
      "overseas": false,
      "photo": "/players/jasprit-bumrah.jpg"
-    },
-    {
-     "name": "Hardik Pandya",
-     "price": 1635,
-     "role": "All-rounder",
-     "cat": "AR",
-     "overseas": false,
-     "photo": "/players/hardik-pandya.jpg"
     },
     {
      "name": "Suryakumar Yadav",
@@ -776,36 +840,12 @@
      "photo": "/players/rohit-sharma.jpg"
     },
     {
-     "name": "Trent Boult",
-     "price": 1250,
-     "role": "Fast bowler",
-     "cat": "BOWL",
-     "overseas": true,
-     "photo": "/players/trent-boult.jpg"
-    },
-    {
-     "name": "Deepak Chahar",
-     "price": 925,
-     "role": "Fast bowler",
-     "cat": "BOWL",
-     "overseas": false,
-     "photo": "/players/deepak-chahar.jpg"
-    },
-    {
      "name": "Tilak Varma",
      "price": 800,
      "role": "All-rounder",
      "cat": "AR",
      "overseas": false,
      "photo": "/players/tilak-varma.png"
-    },
-    {
-     "name": "Will Jacks",
-     "price": 525,
-     "role": "All-rounder",
-     "cat": "AR",
-     "overseas": true,
-     "photo": "/players/will-jacks.jpg"
     },
     {
      "name": "Naman Dhir",
@@ -816,18 +856,26 @@
      "photo": null
     },
     {
-     "name": "Allah Ghazanfar",
-     "price": 480,
-     "role": "Spin bowler",
-     "cat": "BOWL",
+     "name": "Will Jacks",
+     "price": 525,
+     "role": "All-rounder",
+     "cat": "AR",
      "overseas": true,
-     "photo": null
+     "photo": "/players/will-jacks.jpg"
     },
     {
      "name": "Sherfane Rutherford",
      "price": 260,
      "role": "Batter",
      "cat": "BAT",
+     "overseas": true,
+     "photo": null
+    },
+    {
+     "name": "Mitchell Santner",
+     "price": 200,
+     "role": "All-rounder",
+     "cat": "AR",
      "overseas": true,
      "photo": null
     },
@@ -840,10 +888,10 @@
      "photo": null
     },
     {
-     "name": "Mitchell Santner",
-     "price": 200,
-     "role": "All-rounder",
-     "cat": "AR",
+     "name": "Quinton de Kock",
+     "price": 100,
+     "role": null,
+     "cat": null,
      "overseas": true,
      "photo": null
     },
@@ -864,22 +912,6 @@
      "photo": null
     },
     {
-     "name": "Robin Minz",
-     "price": 65,
-     "role": "Wicket-keeper",
-     "cat": "WK",
-     "overseas": false,
-     "photo": null
-    },
-    {
-     "name": "Raj Angad Bawa",
-     "price": 30,
-     "role": "All-rounder",
-     "cat": "AR",
-     "overseas": false,
-     "photo": null
-    },
-    {
      "name": "Ashwani Kumar",
      "price": 30,
      "role": "Fast bowler",
@@ -896,10 +928,10 @@
      "photo": null
     },
     {
-     "name": "Mayank Markande",
+     "name": "Raj Angad Bawa",
      "price": 30,
-     "role": "Spin bowler",
-     "cat": "BOWL",
+     "role": "All-rounder",
+     "cat": "AR",
      "overseas": false,
      "photo": null
     }
@@ -913,7 +945,7 @@
    "ring": "#c0c2c4",
    "ink": "#ffffff",
    "logo": "/logos/PBKS.svg",
-   "purse": 1150,
+   "purse": 1760,
    "retained": [
     {
      "name": "Shreyas Iyer",
@@ -924,12 +956,12 @@
      "photo": null
     },
     {
-     "name": "Arshdeep Singh",
+     "name": "Hardik Pandya",
      "price": 1800,
-     "role": "Fast bowler",
-     "cat": "BOWL",
+     "role": "All-rounder",
+     "cat": "AR",
      "overseas": false,
-     "photo": "/players/arshdeep-singh.jpg"
+     "photo": "/players/hardik-pandya.jpg"
     },
     {
      "name": "Yuzvendra Chahal",
@@ -948,14 +980,6 @@
      "photo": "/players/marcus-stoinis.jpg"
     },
     {
-     "name": "Marco Jansen",
-     "price": 700,
-     "role": "All-rounder",
-     "cat": "AR",
-     "overseas": true,
-     "photo": "/players/marco-jansen.jpg"
-    },
-    {
      "name": "Shashank Singh",
      "price": 550,
      "role": "All-rounder",
@@ -964,11 +988,11 @@
      "photo": null
     },
     {
-     "name": "Nehal Wadhera",
-     "price": 420,
-     "role": "Batter",
-     "cat": "BAT",
-     "overseas": false,
+     "name": "Ben Dwarshuis",
+     "price": 440,
+     "role": "All-rounder",
+     "cat": "AR",
+     "overseas": true,
      "photo": null
     },
     {
@@ -988,12 +1012,12 @@
      "photo": null
     },
     {
-     "name": "Mitchell Owen",
+     "name": "Cooper Connolly",
      "price": 300,
      "role": "All-rounder",
      "cat": "AR",
      "overseas": true,
-     "photo": null
+     "photo": "/players/cooper-connolly.jpg"
     },
     {
      "name": "Azmatullah Omarzai",
@@ -1004,15 +1028,7 @@
      "photo": null
     },
     {
-     "name": "Lockie Ferguson",
-     "price": 200,
-     "role": "Fast bowler",
-     "cat": "BOWL",
-     "overseas": true,
-     "photo": "/players/lockie-ferguson.jpg"
-    },
-    {
-     "name": "Vijaykumar Vyshak",
+     "name": "Vyshak Vijaykumar",
      "price": 180,
      "role": "Fast bowler",
      "cat": "BOWL",
@@ -1036,6 +1052,14 @@
      "photo": null
     },
     {
+     "name": "Gurnoor Singh Brar",
+     "price": 130,
+     "role": null,
+     "cat": null,
+     "overseas": false,
+     "photo": null
+    },
+    {
      "name": "Vishnu Vinod",
      "price": 95,
      "role": "Wicket-keeper",
@@ -1049,14 +1073,6 @@
      "role": "Fast bowler",
      "cat": "BOWL",
      "overseas": true,
-     "photo": null
-    },
-    {
-     "name": "Pyla Avinash",
-     "price": 30,
-     "role": "Batter",
-     "cat": "BAT",
-     "overseas": false,
      "photo": null
     },
     {
@@ -1074,14 +1090,6 @@
      "cat": "AR",
      "overseas": false,
      "photo": null
-    },
-    {
-     "name": "Suryansh Shedge",
-     "price": 30,
-     "role": "All-rounder",
-     "cat": "AR",
-     "overseas": false,
-     "photo": "/players/suryansh-shedge.jpg"
     }
    ]
   },
@@ -1093,7 +1101,7 @@
    "ring": "#254aa5",
    "ink": "#ffffff",
    "logo": "/logos/RR.svg",
-   "purse": 1605,
+   "purse": 2705,
    "retained": [
     {
      "name": "Yashasvi Jaiswal",
@@ -1104,10 +1112,10 @@
      "photo": "/players/yashasvi-jaiswal.jpg"
     },
     {
-     "name": "Riyan Parag",
+     "name": "Dhruv Jurel",
      "price": 1400,
-     "role": "All-rounder",
-     "cat": "AR",
+     "role": "Wicket-keeper",
+     "cat": "WK",
      "overseas": false,
      "photo": null
     },
@@ -1120,10 +1128,10 @@
      "photo": "/players/ravindra-jadeja.jpg"
     },
     {
-     "name": "Dhruv Jurel",
+     "name": "Riyan Parag",
      "price": 1400,
-     "role": "Wicket-keeper",
-     "cat": "WK",
+     "role": "All-rounder",
+     "cat": "AR",
      "overseas": false,
      "photo": null
     },
@@ -1136,20 +1144,20 @@
      "photo": "/players/jofra-archer.jpg"
     },
     {
-     "name": "Shimron Hetmyer",
-     "price": 1100,
-     "role": "Batter",
-     "cat": "BAT",
-     "overseas": true,
-     "photo": "/players/shimron-hetmyer.jpg"
-    },
-    {
-     "name": "Tushar Deshpande",
-     "price": 650,
+     "name": "Mohammed Shami",
+     "price": 800,
      "role": "Fast bowler",
      "cat": "BOWL",
      "overseas": false,
-     "photo": "/players/tushar-deshpande.jpg"
+     "photo": "/players/mohammed-shami.jpg"
+    },
+    {
+     "name": "Ravi Bishnoi",
+     "price": 720,
+     "role": "Spin bowler",
+     "cat": "BOWL",
+     "overseas": false,
+     "photo": null
     },
     {
      "name": "Sandeep Sharma",
@@ -1168,18 +1176,10 @@
      "photo": null
     },
     {
-     "name": "Sam Curran",
-     "price": 240,
+     "name": "Dasun Shanaka",
+     "price": 200,
      "role": "All-rounder",
      "cat": "AR",
-     "overseas": true,
-     "photo": "/players/sam-curran.jpg"
-    },
-    {
-     "name": "Kwena Maphaka",
-     "price": 150,
-     "role": "Fast bowler",
-     "cat": "BOWL",
      "overseas": true,
      "photo": null
     },
@@ -1200,6 +1200,14 @@
      "photo": null
     },
     {
+     "name": "Sushant Mishra",
+     "price": 90,
+     "role": "Fast bowler",
+     "cat": "BOWL",
+     "overseas": false,
+     "photo": null
+    },
+    {
      "name": "Shubham Dubey",
      "price": 80,
      "role": "Batter",
@@ -1208,8 +1216,24 @@
      "photo": null
     },
     {
-     "name": "Yudhvir Singh",
-     "price": 35,
+     "name": "Manimaran Siddharth",
+     "price": 75,
+     "role": "Spin bowler",
+     "cat": "BOWL",
+     "overseas": false,
+     "photo": null
+    },
+    {
+     "name": "Aman Rao Perala",
+     "price": 30,
+     "role": "Batter",
+     "cat": "BAT",
+     "overseas": false,
+     "photo": null
+    },
+    {
+     "name": "Brijesh Sharma",
+     "price": 30,
      "role": "Fast bowler",
      "cat": "BOWL",
      "overseas": false,
@@ -1222,6 +1246,14 @@
      "cat": "BAT",
      "overseas": true,
      "photo": null
+    },
+    {
+     "name": "Yash Raj Punja",
+     "price": 30,
+     "role": "Spin bowler",
+     "cat": "BOWL",
+     "overseas": false,
+     "photo": null
     }
    ]
   },
@@ -1233,7 +1265,7 @@
    "ring": "#111111",
    "ink": "#ffffff",
    "logo": "/logos/RCB.svg",
-   "purse": 1640,
+   "purse": 1415,
    "retained": [
     {
      "name": "Virat Kohli",
@@ -1260,18 +1292,18 @@
      "photo": "/players/phil-salt.jpg"
     },
     {
-     "name": "Rajat Patidar",
-     "price": 1100,
-     "role": "Batter",
-     "cat": "BAT",
-     "overseas": false,
-     "photo": null
-    },
-    {
      "name": "Jitesh Sharma",
      "price": 1100,
      "role": "Wicket-keeper",
      "cat": "WK",
+     "overseas": false,
+     "photo": null
+    },
+    {
+     "name": "Rajat Patidar",
+     "price": 1100,
+     "role": "Batter",
+     "cat": "BAT",
      "overseas": false,
      "photo": null
     },
@@ -1284,7 +1316,15 @@
      "photo": "/players/bhuvneshwar-kumar.jpg"
     },
     {
-     "name": "Rasikh Salam",
+     "name": "Venkatesh Iyer",
+     "price": 700,
+     "role": "All-rounder",
+     "cat": "AR",
+     "overseas": false,
+     "photo": "/players/venkatesh-iyer.png"
+    },
+    {
+     "name": "Rasikh Dar",
      "price": 600,
      "role": "Fast bowler",
      "cat": "BOWL",
@@ -1324,20 +1364,20 @@
      "photo": "/players/suyash-sharma.png"
     },
     {
-     "name": "Jacob Bethell",
-     "price": 260,
-     "role": "All-rounder",
-     "cat": "AR",
-     "overseas": true,
-     "photo": null
-    },
-    {
      "name": "Devdutt Padikkal",
      "price": 200,
      "role": "Batter",
      "cat": "BAT",
      "overseas": false,
      "photo": null
+    },
+    {
+     "name": "Jacob Duffy",
+     "price": 200,
+     "role": "Fast bowler",
+     "cat": "BOWL",
+     "overseas": true,
+     "photo": "/players/jacob-duffy.jpg"
     },
     {
      "name": "Nuwan Thushara",
@@ -1356,11 +1396,11 @@
      "photo": null
     },
     {
-     "name": "Swapnil Singh",
-     "price": 50,
-     "role": "Spin bowler",
-     "cat": "BOWL",
-     "overseas": false,
+     "name": "Jordan Cox",
+     "price": 75,
+     "role": "Wicket-keeper",
+     "cat": "WK",
+     "overseas": true,
      "photo": null
     },
     {
@@ -1368,6 +1408,22 @@
      "price": 30,
      "role": "Bowler",
      "cat": "BOWL",
+     "overseas": false,
+     "photo": null
+    },
+    {
+     "name": "Kanishk Chouhan",
+     "price": 30,
+     "role": "All-rounder",
+     "cat": "AR",
+     "overseas": false,
+     "photo": null
+    },
+    {
+     "name": "Vicky Ostwal",
+     "price": 30,
+     "role": "All-rounder",
+     "cat": "AR",
      "overseas": false,
      "photo": null
     }
@@ -1381,7 +1437,7 @@
    "ring": "#111111",
    "ink": "#ffffff",
    "logo": "/logos/SRH.svg",
-   "purse": 2550,
+   "purse": 4015,
    "retained": [
     {
      "name": "Heinrich Klaasen",
@@ -1400,14 +1456,6 @@
      "photo": "/players/pat-cummins.jpg"
     },
     {
-     "name": "Travis Head",
-     "price": 1400,
-     "role": "Batter",
-     "cat": "BAT",
-     "overseas": true,
-     "photo": "/players/travis-head.jpg"
-    },
-    {
      "name": "Abhishek Sharma",
      "price": 1400,
      "role": "All-rounder",
@@ -1424,20 +1472,44 @@
      "photo": "/players/ishan-kishan.jpg"
     },
     {
-     "name": "Harshal Patel",
-     "price": 800,
-     "role": "All-rounder",
-     "cat": "AR",
-     "overseas": false,
-     "photo": null
-    },
-    {
      "name": "Nitish Kumar Reddy",
      "price": 600,
      "role": "All-rounder",
      "cat": "AR",
      "overseas": false,
      "photo": "/players/nitish-kumar-reddy.jpg"
+    },
+    {
+     "name": "T. Natarajan",
+     "price": 500,
+     "role": "Fast bowler",
+     "cat": "BOWL",
+     "overseas": false,
+     "photo": "/players/t-natarajan.jpg"
+    },
+    {
+     "name": "Khaleel Ahmed",
+     "price": 480,
+     "role": "Fast bowler",
+     "cat": "BOWL",
+     "overseas": false,
+     "photo": "/players/khaleel-ahmed.jpg"
+    },
+    {
+     "name": "Nathan Ellis",
+     "price": 200,
+     "role": "Fast bowler",
+     "cat": "BOWL",
+     "overseas": true,
+     "photo": null
+    },
+    {
+     "name": "Salil Arora",
+     "price": 150,
+     "role": "Wicket-keeper",
+     "cat": "WK",
+     "overseas": false,
+     "photo": null
     },
     {
      "name": "Eshan Malinga",
@@ -1456,38 +1528,6 @@
      "photo": "/players/brydon-carse.jpg"
     },
     {
-     "name": "Jaydev Unadkat",
-     "price": 100,
-     "role": "Fast bowler",
-     "cat": "BOWL",
-     "overseas": false,
-     "photo": "/players/jaydev-unadkat.jpg"
-    },
-    {
-     "name": "Kamindu Mendis",
-     "price": 75,
-     "role": "All-rounder",
-     "cat": "AR",
-     "overseas": true,
-     "photo": null
-    },
-    {
-     "name": "Zeeshan Ansari",
-     "price": 40,
-     "role": "Bowler",
-     "cat": "BOWL",
-     "overseas": false,
-     "photo": null
-    },
-    {
-     "name": "Smaran Ravichandran",
-     "price": 30,
-     "role": null,
-     "cat": null,
-     "overseas": false,
-     "photo": null
-    },
-    {
      "name": "Aniket Verma",
      "price": 30,
      "role": "Batter",
@@ -1500,6 +1540,46 @@
      "price": 30,
      "role": "All-rounder",
      "cat": "AR",
+     "overseas": false,
+     "photo": null
+    },
+    {
+     "name": "Krains Fuletra",
+     "price": 30,
+     "role": "All-rounder",
+     "cat": "AR",
+     "overseas": false,
+     "photo": null
+    },
+    {
+     "name": "Praful Hinge",
+     "price": 30,
+     "role": "Fast bowler",
+     "cat": "BOWL",
+     "overseas": false,
+     "photo": null
+    },
+    {
+     "name": "Sakib Hussain",
+     "price": 30,
+     "role": "Fast bowler",
+     "cat": "BOWL",
+     "overseas": false,
+     "photo": null
+    },
+    {
+     "name": "Shivang Kumar",
+     "price": 30,
+     "role": "All-rounder",
+     "cat": "AR",
+     "overseas": false,
+     "photo": null
+    },
+    {
+     "name": "Smaran Ravichandran",
+     "price": 30,
+     "role": null,
+     "cat": null,
      "overseas": false,
      "photo": null
     }

@@ -26,7 +26,7 @@ function announce(s: Snapshot): Spoken {
   return {
     line: `Lot ${s.lotIndex + 1}. ${lot.name}, ${lot.role}${lot.overseas ? ", overseas" : ""}. ` +
       `Base price, ${spokenAmount(lot.base)}.`,
-    // The recording skips the lot number: 369 more clips for two words.
+    // Keep the lot number in the captions so it works in any draw order.
     clips: [clip.name(lot.id), clip.role(lot), clip.base, clip.amount(lot.base)],
   };
 }

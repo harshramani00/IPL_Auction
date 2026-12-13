@@ -1,4 +1,4 @@
-import { gameData } from "@auction/shared/data";
+import { auctionSeason, gameData } from "@auction/shared/data";
 import { MAX_SEATS } from "@auction/shared";
 import { cloneElement, useEffect, useState, useSyncExternalStore } from "react";
 import { Link } from "../router";
@@ -156,7 +156,7 @@ export function Strip() {
       ? <span key={r.lotId}>{r.name} <i>to</i> {r.teamId}<b>{fmt(r.amount!)}</b></span>
       : <span key={r.lotId} className="uns">{r.name} <i>unsold</i><b>{fmt(lotsById.get(r.lotId)?.base ?? 0)}</b></span>)
     : [
-      <span key="a">IPL 2026 Auction · {gameData.presets[s.settings.preset].label} · 10 franchises · up to 10 bidders</span>,
+      <span key="a">IPL {auctionSeason} Auction · {gameData.presets[s.settings.preset].label} · 10 franchises · up to 10 bidders</span>,
       <span key="b">{purse}</span>,
       <span key="c">{s.phase === "lobby" ? "Lobby open · join and claim your teams" : "Bidding is live"}</span>,
     ];

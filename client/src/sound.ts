@@ -4,6 +4,7 @@
 // scripts/build_voice.ts), and otherwise the device's own speech synthesizer.
 // If you drop your own static/sounds/theme.mp3 in (it's git-ignored), it
 // plays at the start instead of the built-in fanfare.
+import { auctionSeason } from "@auction/shared/data";
 
 const STORAGE_KEY = "ar-sound";
 const THEME_URL = "/sounds/theme.mp3";
@@ -13,6 +14,8 @@ const CLIP_GAP = 0.05;
 
 /** What scripts/build_voice.ts writes next to the clips. */
 interface VoiceManifest {
+  /** Auction season for the player names (legacy recordings cover IPL 2026). */
+  season?: number;
   /** File extension of every clip, e.g. "mp3". */
   ext: string;
   /** False while too much is unrecorded to use: the game waits rather than mix two voices. */
@@ -194,7 +197,7 @@ class Sound {
       // A missing file comes back as the app's HTML page.
       if (!res.ok || !res.headers.get("content-type")?.includes("json")) return;
       const manifest = await res.json() as VoiceManifest;
-      if (!manifest.complete) return;
+      if (!manifest.complete || (manifest.season ?? 2026) !== auctionSeason) return;
       this.recorded = { ext: manifest.ext, keys: new Set(manifest.clips) };
     } catch { /* no recordings: the device's voice */ }
   }

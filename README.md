@@ -3,11 +3,11 @@
 A real-time multiplayer IPL player auction. Up to 10 people join one room from
 their own devices, each runs one or more of the 10 franchises, and they bid
 against each other and AI-run franchises for the real players from the
-December 2025 IPL auction. The hammer falls on its own.
+December 2026 IPL auction for the 2027 season. The hammer falls on its own.
 
-- **Real data:** all 369 lots in official set order, each franchise's retained
-  squad and pre-auction purse, team logos, player photos, and IPL 2025, IPL
-  career and T20 career stats as they stood on auction day.
+- **Real data** includes all 282 lots in official set order, each franchise's
+  retained squad and pre-auction purse, team logos and available player photos.
+  The stats cover IPL 2026, IPL careers and T20 careers through November 3, 2026.
 - **Server-authoritative:** the server owns the state, the clock, the AI and
   every rule. Clients only send requests, and each request is tied to the
   sender's session, so nobody can bid for someone else's team.
@@ -147,7 +147,7 @@ friends, and don't make money from it.
    franchises by tapping paddles. Each player can run up to
    `floor(10 / players)` teams. When someone joins and the cap drops, players
    over it lose their most recently claimed teams. The room lead (lowest seat)
-   picks the lot list (Quick 16, Capped 117, or Full 369) and whether teams
+   picks the lot list (Quick 16, Capped 76, or Full 282) and whether teams
    start with their real retained squads and purses or empty squads and
    ₹120 Cr each.
 2. **Live.** The sets come up in the official order, but the players inside
@@ -172,9 +172,9 @@ friends, and don't make money from it.
    anchored on what each player really went for (varied ±15% each game). Two
    or three AI teams, mostly ones that can afford him, want a player who
    really sold. A player who went unsold for real draws an AI bid near base
-   only about 30% of the time. Each AI team keeps ₹30 L back for every squad
-   slot it still has to fill. In simulated Quick games 73% of lots sell
-   (69% for real), at a median of 1.0× the real price.
+   only about 30% of the time. Before official results are available, the AI
+   estimates value from each player's tier and base price. Each AI team keeps
+   ₹30 L back for every squad slot it still has to fill.
 5. **One screen while you play.** The lobby scrolls like a normal page, but
    once the auction starts the room fits the window with no page scrolling:
    - a slim top bar (lot, players, Pause, Reset, view, sound, and **?** for
@@ -198,7 +198,7 @@ server/   Express + Socket.IO + zod: rooms, timers, AI loop, sessions
 client/   React 18 + Vite; styles in client/src/styles.css (from the design mock)
 e2e/      Playwright: four browsers and a spectator play one room
 scripts/  Python (standard library only) scrapers that build the data
-data/     scraped CSVs (auction_2026/)
+data/     auction CSVs by season
 static/   team logos and player photos, served at /logos and /players
 ```
 
@@ -355,30 +355,18 @@ at that price. Bid again".
 
 ## Data
 
-The [December 2026 pre-auction snapshot](data/auction_2027/) includes the
-shortlist, retained players and team purses for the IPL 2027 season.
-
-Everything the game reads is in `shared/data/*.json`, generated from the CSVs in
-`data/auction_2026/` by `scripts/build_game_data.py`. To rebuild from scratch,
-run these from the repo root, in order:
+The app reads `shared/data/*.json`, generated from the [IPL 2027 pre-auction
+snapshot](data/auction_2027/). Rebuild the JSON from the checked-in CSVs with:
 
 ```bash
-python3 scripts/fetch_team_logos.py      # static/logos: team and IPL logos (Wikipedia)
-python3 scripts/fetch_auction_data.py    # auction list, retentions, purses, sold results
-python3 scripts/fetch_player_images.py   # static/players + image column (Wikimedia, free licences)
-python3 scripts/fetch_player_stats.py    # stats from Cricsheet ball-by-ball data (~130 MB, cached in .cache/)
-python3 scripts/fetch_player_roles.py    # roles for retained players
-python3 scripts/build_game_data.py       # shared/data/{lots,teams,stats,credits,market}.json
+python3 scripts/build_game_data.py --season 2027
 ```
 
-`fetch_auction_data.py` rewrites the CSVs, so after it, rerun every later
-script to restore the image and role columns.
-
-**Sources:**
-- **Auction list:** the BCCI's final list (via InsideSport).
-- **Retentions and sold results:** Wikipedia.
-- **Stats:** computed from [Cricsheet](https://cricsheet.org) (Open Data Commons Attribution), cut off at the auction date (16 Dec 2025).
-- **Photos:** from Wikimedia Commons, with each photographer and licence listed on the in-app `/credits` page.
+Player stats come from Cricsheet under the Open Data Commons Attribution License.
+To refresh them before the auction, run `python3 scripts/fetch_player_stats.py
+--season 2027 --refresh --as-of YYYY-MM-DD`, then pass the same cutoff to
+`build_game_data.py` with `--stats-as-of`. The `/credits` page lists the
+licences and creators for photos reused from Wikimedia Commons.
 
 ### Adding lots, presets or stats
 

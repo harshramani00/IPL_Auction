@@ -48,7 +48,7 @@ CRICSHEET = {
 }
 CACHE_DIR = Path(".cache/cricsheet")
 
-AUCTION_DATES = {2026: "2025-12-16"}
+AUCTION_DATES = {2026: "2025-12-16", 2027: "2026-12-16"}
 
 # Dismissals that aren't the bowler's wicket / aren't an "out" for the batter.
 NOT_BOWLER_WICKETS = {"run out", "retired hurt", "retired out", "retired not out",

@@ -3,6 +3,7 @@
 // same few hundred recordings cover any auction. `scripts/build_voice.ts`
 // generates them into static/voice/; a clip's key is its file name.
 import { incrementFor, type GameData, type Lot, type TeamId, type TeamInfo } from "@auction/shared";
+import { auctionSeason } from "@auction/shared/data";
 import { spokenAmount } from "../speech";
 
 /** Prices are recorded up to here (lakhs); a bid beyond it falls back to the browser's voice. */
@@ -21,7 +22,7 @@ export const clip = {
   back: "back",
   done: "done",
   /** The player's name. */
-  name: (lotId: number) => `name-${lotId}`,
+  name: (lotId: number) => auctionSeason === 2026 ? `name-${lotId}` : `name-${auctionSeason}-${lotId}`,
   /** "Batter." or "Batter, overseas." */
   role: (lot: Pick<Lot, "role" | "overseas">) => `role-${slug(lot.role)}${lot.overseas ? "-overseas" : ""}`,
   /** "2 crore 40 lakh." */

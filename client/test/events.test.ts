@@ -20,9 +20,9 @@ describe("auction events", () => {
     const before = snapshot(s, 0);
     start(s, "a", gameData, 0, seq);
     const [e] = auctionEvents(before, snapshot(s, 0), 1);
-    expect(e).toMatchObject({ type: "start", lot: { name: "Devon Conway" } });
-    expect(e!.line).toBe("Welcome to the auction. Lot 1. Devon Conway, Batter, overseas. Base price, 2 crore.");
-    expect(e!.clips).toEqual(["welcome", "name-1", "role-batter-overseas", "base-price", "amount-200"]);
+    expect(e).toMatchObject({ type: "start", lot: { name: "Daryl Mitchell" } });
+    expect(e!.line).toBe("Welcome to the auction. Lot 1. Daryl Mitchell, Batter, overseas. Base price, 2 crore.");
+    expect(e!.clips).toEqual(["welcome", "name-2027-2", "role-batter-overseas", "base-price", "amount-200"]);
   });
 
   it("calls each bid and flags when you've been outbid", () => {
@@ -50,11 +50,11 @@ describe("auction events", () => {
     advance(s, soldAt, seq); // the bid clock runs out
     const sold = snapshot(s, soldAt);
     expect(auctionEvents(live, sold, 1)).toEqual([expect.objectContaining({
-      type: "sold", teamId: "KKR", amount: 200, line: "Sold! Devon Conway, to Kolkata Knight Riders, for 2 crore.",
-      clips: ["sold", "name-1", "to-kkr", "amount-200"],
+      type: "sold", teamId: "KKR", amount: 200, line: "Sold! Daryl Mitchell, to Kolkata Knight Riders, for 2 crore.",
+      clips: ["sold", "name-2027-2", "to-kkr", "amount-200"],
     })]);
     advance(s, soldAt + RESULT_MS, seq); // after the result pause
-    expect(auctionEvents(sold, snapshot(s, soldAt + RESULT_MS), 1)[0]).toMatchObject({ type: "lot", lot: { name: "Cameron Green" } });
+    expect(auctionEvents(sold, snapshot(s, soldAt + RESULT_MS), 1)[0]).toMatchObject({ type: "lot", lot: { name: "Jake Fraser-McGurk" } });
   });
 
   it("turns clock calls into going once / twice", () => {

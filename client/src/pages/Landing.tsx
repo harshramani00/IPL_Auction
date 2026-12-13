@@ -1,5 +1,5 @@
 import type { User } from "@auction/shared";
-import { gameData } from "@auction/shared/data";
+import { auctionSeason, gameData } from "@auction/shared/data";
 import { useState } from "react";
 import { createRoom, roomExists } from "../api";
 import { Link, navigate } from "../router";
@@ -46,7 +46,7 @@ export function Landing({ user, onName }: Props) {
           <span className="mark has-img"><img src="/logos/IPL.svg" alt="IPL" /></span>
           <div>
             <h1>Auction Room</h1>
-            <div className="sub">IPL 2026 auction · <b>{gameData.lots.length} players</b> · up to 10 bidders</div>
+            <div className="sub">IPL {auctionSeason} auction · <b>{gameData.lots.length} players</b> · up to 10 bidders</div>
           </div>
         </div>
       </header>
@@ -55,7 +55,7 @@ export function Landing({ user, onName }: Props) {
         <div className="set-banner"><span>Run your own IPL auction</span><span>Live · multiplayer</span></div>
         <div className="landing-body">
           <p>
-            Grab a franchise, bring your friends, and bid for the real December 2025 auction pool
+            Grab a franchise, bring your friends, and bid for the real IPL {auctionSeason} auction pool
             against each other and AI-run teams. The hammer falls on its own.
           </p>
           <form className="landing-form" onSubmit={create}>
